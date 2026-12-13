@@ -23,6 +23,7 @@ option(GRAPHITE_BUILD_TESTS "Build unit tests" ON)
 include(cmake/Warnings.cmake)
 add_subdirectory(third_party)
 add_subdirectory(src/core)
+add_subdirectory(src/agent)
 
 if(GRAPHITE_BUILD_TESTS)
     enable_testing()
