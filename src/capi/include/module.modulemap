@@ -1,0 +1,4 @@
+module GraphiteCore {
+    header "graphite_core.h"
+    export *
+}
