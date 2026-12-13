@@ -1,0 +1,20 @@
+# Build output
+/build/
+/build-*/
+/dist/
+*.dSYM/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Agent bridge
+/agent-bridge/node_modules/
+/agent-bridge/dist/
+
+# Tooling caches
+.cache/
+compile_commands.json
+.clangd
