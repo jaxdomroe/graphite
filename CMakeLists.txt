@@ -24,6 +24,8 @@ include(cmake/Warnings.cmake)
 add_subdirectory(third_party)
 add_subdirectory(src/core)
 add_subdirectory(src/agent)
+add_subdirectory(src/document)
+add_subdirectory(src/capi)
 
 if(GRAPHITE_BUILD_TESTS)
     enable_testing()
