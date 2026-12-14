@@ -52,8 +52,6 @@ public final class AppModel {
     @ObservationIgnored public var presentSettings: (() -> Void)?
     @ObservationIgnored public var presentShortcuts: (() -> Void)?
     @ObservationIgnored public var windowProvider: (() -> NSWindow?)?
-    /// Builds the in-window menus of the top bar ("File", "Edit", …).
-    @ObservationIgnored public var menuProvider: ((String) -> NSMenu?)?
     @ObservationIgnored private var autosaveTimer: Timer?
     @ObservationIgnored private var messageTimer: Timer?
 
@@ -72,8 +70,9 @@ public final class AppModel {
 
     public func start() {
         gr_agent_prefetch_environment()
+        // Graphs open last time come back as tabs, but the window always opens on Home.
         restoreSession()
-        showingHome = documents.isEmpty || showingHome
+        showingHome = true
         library.refresh()
         canvas?.show(active)
         autosaveTimer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in
@@ -326,7 +325,6 @@ public final class AppModel {
         }
         var documents: [Entry]
         var active: Int
-        var home: Bool?
     }
 
     public func saveSession() {
@@ -335,7 +333,7 @@ public final class AppModel {
             if let url = doc.storeURL { return .init(store: url.path) }
             return nil
         }
-        let s = Session(documents: entries, active: activeIndex, home: showingHome)
+        let s = Session(documents: entries, active: activeIndex)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted]
         if let data = try? encoder.encode(s) { try? data.write(to: paths.sessionFile, options: .atomic) }
@@ -358,7 +356,6 @@ public final class AppModel {
             }
         }
         activeIndex = min(max(0, s.active), max(0, documents.count - 1))
-        showingHome = s.home ?? false
     }
 
     // MARK: - Messages

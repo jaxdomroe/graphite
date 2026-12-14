@@ -53,8 +53,8 @@ tests/               Core, document and app tests (see DEVELOPMENT.md)
   graphs are small, so each step records the previous graph.
 - **One command list.** Every action has an id, a title, a shortcut and a
   group in `Commands.swift`. From it come:
-  - the menu bar and the menus in the window's top bar
-  - the canvas toolbar actions
+  - the menu bar
+  - the canvas toolbar and the top bar's panel toggles
   - the command palette
   - the shortcuts window
 

@@ -29,7 +29,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         app.windowProvider = { [weak self] in self?.window }
         app.presentSettings = { [weak self] in self?.showSettings() }
         app.presentShortcuts = { [weak self] in self?.showShortcuts() }
-        app.menuProvider = { [weak self] title in self?.commandMenu(title, inWindow: true) }
         app.settings.onAppearanceChange = { [weak self] in self?.applyAppearance() }
         applyAppearance()
 

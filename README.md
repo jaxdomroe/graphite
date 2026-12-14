@@ -34,11 +34,11 @@ for planning, without the agent.
   each command, auto-approve edits, or allow everything.
 - **Also:**
   - undo for everything
-  - a home screen with all your graphs
+  - a home screen with all your graphs, shown at every launch
   - several graphs open in tabs
   - a command palette (⌘K)
   - light and dark appearance that follows the system
-  - autosave and session restore
+  - autosave, with open graphs restored as tabs
 
 See [docs/SHORTCUTS.md](docs/SHORTCUTS.md) for the full shortcut list.
 
