@@ -91,3 +91,7 @@ To drive the real app with scripted mouse and keyboard input, see
 nlohmann/json (MIT), in `third_party/json`. Its copyright and license
 notice are at the top of `json.hpp`. The agent runtime's packages are listed
 in `agent-bridge/package.json`.
+
+## License
+
+Graphite is released under the [MIT License](LICENSE).
