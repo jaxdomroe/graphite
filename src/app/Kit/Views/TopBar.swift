@@ -1,8 +1,9 @@
 import AppKit
 import SwiftUI
 
-/// The bar across the top of the window: Home, the menus, one tab per open
-/// graph, and search.
+/// The bar across the top of the window: Home and one tab per open graph on
+/// the left; the graph's working folder, the panel toggles and search on the
+/// right. Menus stay in the system menu bar.
 struct TopBar: View {
     let app: AppModel
 
@@ -13,15 +14,19 @@ struct TopBar: View {
                 Color.clear.frame(width: app.fullScreen ? 8 : 74)
                 homeButton
                 BarDivider()
-                HStack(spacing: 0) {
-                    ForEach(AppDelegate.windowMenuTitles, id: \.self) { MenuTitle(app: app, title: $0) }
-                }
-                .fixedSize()
-                BarDivider()
                 GraphTabs(app: app)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                if let doc = app.active {
+                    FolderControl(app: app, doc: doc)
+                    BarDivider()
+                    HStack(spacing: 1) {
+                        ToolButton(app: app, command: .toggleOutline)
+                        ToolButton(app: app, command: .toggleProperties)
+                        ToolButton(app: app, command: .toggleAgent)
+                    }
+                    BarDivider()
+                }
                 searchField
-                    .padding(.leading, 8)
                     .padding(.trailing, 8)
             }
         }
@@ -53,6 +58,8 @@ struct TopBar: View {
                 Text("Search")
                     .font(Theme.Font.ui)
                 Spacer(minLength: 0)
+                Text(Command.commandPalette.info.shortcut?.display ?? "")
+                    .font(Theme.Font.small)
             }
             .foregroundStyle(Theme.textTertiary)
             .padding(.horizontal, 7)
@@ -74,26 +81,52 @@ private struct BarDivider: View {
     }
 }
 
-/// A menu title that opens its menu under itself.
-private struct MenuTitle: View {
+/// The folder the graph's agent builds in, with a menu to change or show it.
+private struct FolderControl: View {
     let app: AppModel
-    let title: String
+    let doc: DocumentModel
     @State private var frame: CGRect = .zero
 
     var body: some View {
         Button {
-            if let menu = app.menuProvider?(title) { popUpMenu(menu, below: frame) }
+            popUpMenu(menu(), below: frame)
         } label: {
-            Text(title)
-                .font(.system(size: 12))
-                .foregroundStyle(Theme.text)
-                .padding(.horizontal, 8)
-                .frame(height: 22)
+            HStack(spacing: 5) {
+                Image(systemName: doc.hasFolder ? "folder" : "folder.badge.questionmark")
+                    .font(.system(size: 11))
+                    .foregroundStyle(doc.hasFolder ? Theme.text : Theme.textTertiary)
+                Text(doc.hasFolder ? URL(fileURLWithPath: doc.folder).lastPathComponent : "No Folder")
+                    .font(Theme.Font.ui)
+                    .foregroundStyle(doc.hasFolder ? Theme.text : Theme.textTertiary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 7, weight: .bold))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(.horizontal, 7)
+            .frame(maxWidth: 200)
+            .frame(height: 22)
         }
         .buttonStyle(FlatButtonStyle())
         .trackFrame($frame)
-        .accessibilityLabel("\(title) menu")
+        .help(doc.hasFolder ? abbreviatedPath(doc.folder) : "Working folder")
+        .accessibilityLabel("Working folder")
     }
+
+    private func menu() -> NSMenu {
+        let menu = NSMenu()
+        for c in [Command.chooseFolder, .revealFolder, .mapFolder] {
+            menu.addItem(ActionItem(app.menuTitle(c), enabled: app.isEnabled(c)) { [weak app] in app?.perform(c) })
+        }
+        return menu
+    }
+}
+
+/// `~/…` for paths inside the home folder.
+func abbreviatedPath(_ path: String) -> String {
+    let home = NSHomeDirectory()
+    return path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
 }
 
 /// One tab per open graph.

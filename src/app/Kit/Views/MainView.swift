@@ -118,22 +118,6 @@ struct StatusBar: View {
             if doc.agent.busy {
                 AgentActivity(agent: doc.agent)
             }
-            if !doc.folder.isEmpty {
-                Button {
-                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: doc.folder)])
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "folder")
-                        Text(abbreviated(doc.folder))
-                            .lineLimit(1)
-                            .truncationMode(.head)
-                    }
-                    .foregroundStyle(Theme.textSecondary)
-                    .frame(maxWidth: 260, alignment: .trailing)
-                }
-                .buttonStyle(.plain)
-                .help("Show in Finder")
-            }
             ZoomControl(app: app)
         }
         .font(Theme.Font.small)
@@ -151,11 +135,6 @@ struct StatusBar: View {
         if done > 0 { parts.append("\(done) done") }
         if doc.selection.count > 1 { parts.append("\(doc.selection.count) selected") }
         return parts.joined(separator: "  ·  ")
-    }
-
-    private func abbreviated(_ path: String) -> String {
-        let home = NSHomeDirectory()
-        return path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
     }
 }
 
