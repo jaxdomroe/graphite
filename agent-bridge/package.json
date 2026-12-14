@@ -1,0 +1,19 @@
+{
+  "name": "graphite-agent-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Runs the agent for Graphite and streams its work to the app as JSON lines.",
+  "type": "module",
+  "main": "bridge.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check bridge.mjs && node --check src/protocol.mjs && node --check src/prompts.mjs && node --check src/summaries.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.346",
+    "zod": "^4.1.0"
+  }
+}
