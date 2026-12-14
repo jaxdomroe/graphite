@@ -16,6 +16,8 @@ cp -R agent-bridge/src "$resources/src"
 # The packages installed for development are the ones that ship.
 cp -R agent-bridge/node_modules "$resources/node_modules"
 
+cp LICENSE "$app/Contents/Resources/LICENSE"
+
 codesign --force --deep --sign - "$app"
 
 version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist")

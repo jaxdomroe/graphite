@@ -2,6 +2,7 @@
   "name": "graphite-agent-bridge",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Runs the agent for Graphite and streams its work to the app as JSON lines.",
   "type": "module",
   "main": "bridge.mjs",
